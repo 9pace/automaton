@@ -1,0 +1,23 @@
+{
+  "name": "automaton",
+  "version": "1.0.0",
+  "description": "Conway's game of life",
+  "homepage": "https://github.com/9pace/automaton#readme",
+  "bugs": {
+    "url": "https://github.com/9pace/automaton/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/9pace/automaton.git"
+  },
+  "license": "MIT",
+  "author": "9pace",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
