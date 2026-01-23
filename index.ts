@@ -34,6 +34,30 @@ app.addEventListener("click", (e) => {
     renderBoard(ctx, board);
 });
 
+
+// Handle Dragging
+let isDrawing = false;
+app.addEventListener("mousedown", (e) => {
+    isDrawing = true;
+});
+
+app.addEventListener("mouseup", (e) => {
+    isDrawing = false;
+});
+
+app.addEventListener("mousemove", (e) => {
+    if (!isDrawing) {
+        return;
+    }
+    
+    const row = Math.floor(e.offsetX/CELL_SIZE);
+    const col = Math.floor(e.offsetY/CELL_SIZE);
+    if (board[row]){
+        board[row][col] = 1;
+    }
+    renderBoard(ctx, board);
+});
+
 setInterval(() => {
     board = nextBoard(board);
     renderBoard(ctx,board);
