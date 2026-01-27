@@ -1,3 +1,18 @@
 body {
     background-color: blue;
 }
+
+#slider {
+    appearance: none;
+    color: blue;
+    background: black;
+    width: 800px;
+}
+
+#slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    background: blue;
+}

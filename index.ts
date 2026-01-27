@@ -10,8 +10,14 @@ if (app === null) {
   throw new Error(`Could not find element with id '${canvasId}'`);
 }
 
-app.width = 400;
-app.height = 400;
+const sliderId = "slider"
+const slider = document.getElementById(sliderId) as HTMLInputElement;
+if (slider === null) {
+  throw new Error(`Could not find element with id '${sliderId}'`);
+}
+
+app.width = 800;
+app.height = 800;
 const ctx = app.getContext("2d");
 if (ctx === null) {
   throw new Error("Could not get 2d rendering context");
@@ -58,10 +64,26 @@ app.addEventListener("mousemove", (e) => {
     renderBoard(ctx, board);
 });
 
-setInterval(() => {
+slider.addEventListener("change", (e) => {
+    sliderIntervalUpdater(ctx);
+})
+
+let intervalId = setInterval(() => {
     board = nextBoard(board);
     renderBoard(ctx,board);
-}, 1000);
+}, 100);
+
+function sliderIntervalUpdater(ctx: CanvasRenderingContext2D) {
+    if (!intervalId) {
+        return
+    }
+    clearInterval(intervalId);
+    let sliderVal = Number(slider.value);
+    intervalId = setInterval(() => {
+        board = nextBoard(board);
+        renderBoard(ctx, board);
+    }, sliderVal);
+}
 
 function nextBoard(board:Board): Board{
     let nextBoard = board.map(row => [...row]);
